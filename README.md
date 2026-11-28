@@ -49,4 +49,7 @@ Demo accounts (password `demo1234`): `admin@osstore.test` (admin), `mona@example
 - No online payment: orders are cash on delivery. Set a real `JWT_SECRET` before deploying anywhere.
 
 ## Live demo
+
+Open it here: https://os-store-lhde.onrender.com (free tier: the first load after 15 minutes idle takes about 30 to 60 seconds).
+
 The repo includes a `render.yaml` for one-click deploy on Render's free tier. The demo runs on an in-memory MongoDB that reseeds on every start, so data resets when the service restarts or wakes from sleep.
