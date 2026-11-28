@@ -47,3 +47,6 @@ Demo accounts (password `demo1234`): `admin@osstore.test` (admin), `mona@example
 ## Notes
 - The brand, products, reviews and customers are made up. Product photos are stock photos from Unsplash (Unsplash License, free to use) and are only illustrative: they are not photos of the exact items. Sources are listed in [CREDITS.md](CREDITS.md).
 - No online payment: orders are cash on delivery. Set a real `JWT_SECRET` before deploying anywhere.
+
+## Live demo
+The repo includes a `render.yaml` for one-click deploy on Render's free tier. The demo runs on an in-memory MongoDB that reseeds on every start, so data resets when the service restarts or wakes from sleep.
