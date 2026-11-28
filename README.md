@@ -1,6 +1,6 @@
-# Zamalek Supply Co. (MERN e-commerce store)
+# OS Store (MERN e-commerce store)
 
-A full-stack online shop for a fictional everyday-carry and desk gear brand. Shoppers search and filter products, read and write reviews, apply a coupon and place an order. An admin manages orders and stock.
+A full-stack online shop for a fictional everyday-carry, desk and home brand. Shoppers search and filter products, read and write reviews, apply a coupon and place an order. An admin manages orders and stock.
 
 **Stack:** React 18 (Vite, React Router) &middot; Node.js + Express 5 &middot; MongoDB + Mongoose &middot; JWT auth (bcrypt)
 
@@ -8,7 +8,7 @@ A full-stack online shop for a fictional everyday-carry and desk gear brand. Sho
 ![Product on phone](screenshots/05-product-phone.png)
 
 ## Features
-- 24 seeded products in 5 categories with brand, colours, stock, old price badges and ratings
+- 21 seeded products in 5 categories with brand, colours, stock, old price badges and ratings
 - Search (Mongo text index), category, price range, in-stock filter, sorting and pagination, all kept in the URL
 - Product page with colour choice, stock warnings, and reviews (one per user, rating is recalculated)
 - Cart saved in the browser. The server prices the cart: coupons (`WELCOME10`, `EGYPT15`), free shipping from 1,500 EGP, stock checks
@@ -28,7 +28,7 @@ cd ../server && npm start      # http://localhost:5000
 - Dev mode: `npm start` in `server`, `npm run dev` in `client` (http://localhost:5173, proxies `/api`).
 - `npm run seed` in `server` wipes and re-seeds the database.
 
-Demo accounts (password `demo1234`): `admin@zamalek.test` (admin), `mona@example.test` (customer).
+Demo accounts (password `demo1234`): `admin@osstore.test` (admin), `mona@example.test` (customer).
 
 ## API
 | Method | Path | Notes |
@@ -45,5 +45,5 @@ Demo accounts (password `demo1234`): `admin@zamalek.test` (admin), `mona@example
 | GET | `/api/admin/stats` | admin |
 
 ## Notes
-- The brand, products, reviews and customers are made up. Product pictures are emoji on colour tiles, not photos.
+- The brand, products, reviews and customers are made up. Product photos are stock photos from Unsplash (Unsplash License, free to use) and are only illustrative: they are not photos of the exact items. Sources are listed in [CREDITS.md](CREDITS.md).
 - No online payment: orders are cash on delivery. Set a real `JWT_SECRET` before deploying anywhere.

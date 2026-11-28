@@ -12,7 +12,7 @@ async function seed() {
   await Promise.all([User.deleteMany({}), Product.deleteMany({}), Review.deleteMany({}), Order.deleteMany({})]);
   const hash = await bcrypt.hash('demo1234', 10);
   const [, mona] = await User.create([
-    { name: 'Shop Admin', email: 'admin@zamalek.test', password: hash, role: 'admin' },
+    { name: 'Shop Admin', email: 'admin@osstore.test', password: hash, role: 'admin' },
     { name: 'Mona Tarek', email: 'mona@example.test', password: hash },
   ]);
   const prods = await Product.create(products);
@@ -26,7 +26,7 @@ async function seed() {
     p.numReviews = n; p.rating = Math.round((revs.reduce((s, r) => s + r.rating, 0) / n) * 10) / 10; await p.save(); k++;
   }
   const by = (n) => prods.find((p) => p.name === n);
-  const line = (n, qty, color) => ({ product: by(n)._id, name: n, price: by(n).price, qty, color, emoji: by(n).emoji });
+  const line = (n, qty, color) => ({ product: by(n)._id, name: n, price: by(n).price, qty, color, image: by(n).image });
   const mk = (items, status, extra = {}) => {
     const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
     const shippingFee = subtotal >= 1500 ? 0 : 60;

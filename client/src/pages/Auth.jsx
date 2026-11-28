@@ -26,7 +26,7 @@ export default function Auth() {
         <button type="button" className="ghost" onClick={() => setMode(mode === 'login' ? 'register' : 'login')}>
           {mode === 'login' ? 'New here? Create an account' : 'Have an account? Sign in'}
         </button>
-        <p className="muted demo">Demo logins (password demo1234): admin@zamalek.test, mona@example.test</p>
+        <p className="muted demo">Demo logins (password demo1234): admin@osstore.test, mona@example.test</p>
       </form>
     </section>
   );

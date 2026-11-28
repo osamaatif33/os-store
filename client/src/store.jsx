@@ -5,23 +5,23 @@ const Ctx = createContext();
 export const useStore = () => useContext(Ctx);
 
 export function Provider({ children }) {
-  const [token, setToken] = useState(localStorage.getItem('zs_token'));
+  const [token, setToken] = useState(localStorage.getItem('os_token'));
   const [user, setUser] = useState(null);
-  const [cart, setCart] = useState(() => JSON.parse(localStorage.getItem('zs_cart') || '[]'));
+  const [cart, setCart] = useState(() => JSON.parse(localStorage.getItem('os_cart') || '[]'));
   const [toast, setToast] = useState('');
-  useEffect(() => { localStorage.setItem('zs_cart', JSON.stringify(cart)); }, [cart]);
+  useEffect(() => { localStorage.setItem('os_cart', JSON.stringify(cart)); }, [cart]);
   useEffect(() => {
     if (!token) return setUser(null);
-    api('/auth/me', { token }).then((r) => setUser(r.user)).catch(() => { localStorage.removeItem('zs_token'); setToken(null); });
+    api('/auth/me', { token }).then((r) => setUser(r.user)).catch(() => { localStorage.removeItem('os_token'); setToken(null); });
   }, [token]);
 
   const flash = (m) => { setToast(m); setTimeout(() => setToast(''), 2200); };
-  const login = (r) => { localStorage.setItem('zs_token', r.token); setToken(r.token); setUser(r.user); };
-  const logout = () => { localStorage.removeItem('zs_token'); setToken(null); setUser(null); };
+  const login = (r) => { localStorage.setItem('os_token', r.token); setToken(r.token); setUser(r.user); };
+  const logout = () => { localStorage.removeItem('os_token'); setToken(null); setUser(null); };
   const key = (x) => `${x.id}|${x.color || ''}`;
   const add = (p, color, qty = 1) => {
     setCart((c) => {
-      const item = { id: p._id, name: p.name, price: p.price, emoji: p.emoji, hue: p.hue, color, qty, max: p.stock };
+      const item = { id: p._id, name: p.name, price: p.price, image: p.image, color, qty, max: p.stock };
       const hit = c.find((x) => key(x) === key(item));
       return hit ? c.map((x) => (key(x) === key(item) ? { ...x, qty: Math.min(p.stock, x.qty + qty) } : x)) : [...c, item];
     });

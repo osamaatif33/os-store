@@ -16,8 +16,7 @@ const Product = mongoose.model('Product', new Schema({
   category: { type: String, required: true, index: true },
   brand: String,
   colors: [String],
-  emoji: { type: String, default: '📦' },
-  hue: { type: Number, default: 210 },
+  image: { type: String, default: '' },     // path under /img
   stock: { type: Number, default: 0, min: 0 },
   featured: { type: Boolean, default: false },
   rating: { type: Number, default: 0 },
@@ -35,7 +34,7 @@ const Review = mongoose.model('Review', new Schema({
 
 const Order = mongoose.model('Order', new Schema({
   user: { type: Schema.Types.ObjectId, ref: 'User' },
-  items: [{ product: { type: Schema.Types.ObjectId, ref: 'Product' }, name: String, price: Number, qty: Number, color: String, emoji: String }],
+  items: [{ product: { type: Schema.Types.ObjectId, ref: 'Product' }, name: String, price: Number, qty: Number, color: String, image: String }],
   shipping: { name: String, phone: String, address: String, city: String },
   subtotal: Number, discount: Number, shippingFee: Number, total: Number, coupon: String,
   status: { type: String, enum: ['placed', 'packed', 'shipped', 'delivered', 'cancelled'], default: 'placed' },

@@ -18,7 +18,7 @@ export default function App() {
     <>
       <div className="promo">Free shipping over 1,500 EGP &middot; Use code WELCOME10 for 10% off</div>
       <header className="top">
-        <Link to="/" className="logo">Zamalek<span>Supply</span></Link>
+        <Link to="/" className="logo">OS<span>Store</span></Link>
         <form className="searchbar" onSubmit={(e) => { e.preventDefault(); nav(`/shop?q=${encodeURIComponent(q)}`); }}>
           <input placeholder="Search products" value={q} onChange={(e) => setQ(e.target.value)} />
         </form>
@@ -43,7 +43,7 @@ export default function App() {
           <Route path="*" element={<p className="empty">Page not found.</p>} />
         </Routes>
       </main>
-      <footer>Zamalek Supply Co. is a demo store built for a portfolio. Nothing is sold and no payment is taken.</footer>
+      <footer>OS Store is a demo store built for a portfolio. Nothing is sold and no payment is taken.</footer>
       {toast && <div className="toast">{toast}</div>}
     </>
   );

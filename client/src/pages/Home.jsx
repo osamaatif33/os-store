@@ -12,7 +12,7 @@ export default function Home() {
   }, []);
   return (
     <>
-      <section className="hero">
+      <section className="hero" style={{ backgroundImage: "linear-gradient(90deg, rgba(14,28,22,.88) 0%, rgba(14,28,22,.55) 55%, rgba(14,28,22,.15) 100%), url(/img/hero.jpg)" }}>
         <div>
           <p className="kicker">Everyday carry &middot; Desk &middot; Home</p>
           <h1>Good gear for people who carry a laptop everywhere.</h1>

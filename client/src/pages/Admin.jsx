@@ -16,7 +16,7 @@ export default function Admin() {
     api('/products?limit=48&sort=newest', { token }).then((r) => setProds(r.items));
   };
   useEffect(() => { if (user?.role === 'admin') load(); }, [user]); // eslint-disable-line
-  if (!user || user.role !== 'admin') return <p className="empty">Admins only. Sign in with admin@zamalek.test.</p>;
+  if (!user || user.role !== 'admin') return <p className="empty">Admins only. Sign in with admin@osstore.test.</p>;
 
   const setStatus = async (id, status) => { await api(`/orders/${id}`, { method: 'PATCH', token, body: { status } }); load(); };
   const edit = async (p, field, label) => {
@@ -45,7 +45,7 @@ export default function Admin() {
       ))}
       {tab === 'products' && prods.map((p) => (
         <article className="card between" key={p._id}>
-          <span>{p.emoji} <b>{p.name}</b> <small className="muted">{p.category}</small></span>
+          <span><img className="mini" src={p.image} alt="" /> <b>{p.name}</b> <small className="muted">{p.category}</small></span>
           <span className="row"><button className="link" onClick={() => edit(p, 'price', 'New price (EGP)')}>{egp(p.price)}</button>
             <button className={p.stock <= 5 ? 'btn small warnbtn' : 'btn small outline'} onClick={() => edit(p, 'stock', 'New stock')}>{p.stock} in stock</button></span>
         </article>

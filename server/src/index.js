@@ -90,7 +90,7 @@ async function price(items, couponCode) {
     const qty = Math.floor(i.qty);
     if (!p || !(qty > 0)) { problems.push('An item in your cart is no longer available'); continue; }
     if (p.stock < qty) problems.push(p.stock ? `Only ${p.stock} of ${p.name} left` : `${p.name} is out of stock`);
-    lines.push({ product: p._id, name: p.name, price: p.price, qty, color: i.color, emoji: p.emoji });
+    lines.push({ product: p._id, name: p.name, price: p.price, qty, color: i.color, image: p.image });
   }
   const subtotal = lines.reduce((s, l) => s + l.price * l.qty, 0);
   const code = (couponCode || '').trim().toUpperCase();
@@ -154,6 +154,6 @@ async function main() {
   await Product.init();
   if (!process.env.MONGO_URI || process.env.SEED === '1' || (await Product.countDocuments()) === 0) console.log('Seeded', await seed());
   const port = process.env.PORT || 5000;
-  app.listen(port, () => console.log(`Zamalek Supply API on http://localhost:${port}`));
+  app.listen(port, () => console.log(`OS Store API on http://localhost:${port}`));
 }
 main().catch((e) => { console.error(e); process.exit(1); });
